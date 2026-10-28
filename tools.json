@@ -1,6 +1,6 @@
 {
   "catalog_version": 2,
-  "updated_at": "2026-09-07",
+  "updated_at": "2026-10-28",
   "launcher": {
     "version": "1.2.0",
     "url": "https://github.com/burt-chen/tools-launcher/releases/download/v1.2.0/MyToolsLauncher.exe",
@@ -147,10 +147,10 @@
       "id": "land-query",
       "name": "國土圖台批次查詢",
       "description": "批次查詢國土測繪地籍資料",
-      "version": "1.6.0",
-      "size_bytes": 38219,
-      "url": "https://github.com/burt-chen/land-query/releases/download/v1.6.0/land-query-v1.6.0.zip",
-      "sha256": "91c1f9c152fe5f26767bad3819c01f99269cfaeef25148b12286d26fcfcf933e",
+      "version": "1.7.0",
+      "size_bytes": 39281,
+      "url": "https://github.com/burt-chen/land-query/releases/download/v1.7.0/land-query-v1.7.0.zip",
+      "sha256": "7ae1b8ba0346df8365dd24c5a348ea5a87e606a44628cbd6a8130b9b2fc01c9b",
       "category": "資料查詢",
       "homepage": "https://github.com/burt-chen/land-query",
       "versions": [
@@ -173,17 +173,22 @@
           "version": "1.6.0",
           "url": "https://github.com/burt-chen/land-query/releases/download/v1.6.0/land-query-v1.6.0.zip",
           "size_bytes": 38219
+        },
+        {
+          "version": "1.7.0",
+          "url": "https://github.com/burt-chen/land-query/releases/download/v1.7.0/land-query-v1.7.0.zip",
+          "size_bytes": 39281
         }
       ],
-      "installed_size_bytes": 5381944,
+      "installed_size_bytes": 5436936,
       "manual_video": {
-        "version": "1.6.0",
-        "filename": "land-query_manual-v1.6.0.mp4",
-        "url": "https://github.com/burt-chen/land-query/releases/download/v1.6.0/land-query_manual-v1.6.0.mp4",
+        "version": "1.7.0",
+        "filename": "land-query_manual-v1.7.0.mp4",
+        "url": "https://github.com/burt-chen/land-query/releases/download/v1.7.0/land-query_manual-v1.7.0.mp4",
         "size_bytes": 1518970,
         "sha256": "91617a71aefef2bdd8307d472d3d7d7095add2f7e1bc9ad0062299c00983efae",
         "type": "silent",
-        "updated_at": "2026-09-07",
+        "updated_at": "2026-10-28",
         "duration_seconds": 56
       }
     },
