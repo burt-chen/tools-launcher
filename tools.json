@@ -1,6 +1,6 @@
 {
   "catalog_version": 2,
-  "updated_at": "2026-10-28",
+  "updated_at": "2026-11-05",
   "launcher": {
     "version": "1.2.0",
     "url": "https://github.com/burt-chen/tools-launcher/releases/download/v1.2.0/MyToolsLauncher.exe",
@@ -57,10 +57,10 @@
       "id": "table-lookup",
       "name": "資料對照彙整工具",
       "description": "載入兩份資料表，用 key 清單篩選主表並自訂輸出欄位，支援 xlsx / csv / json",
-      "version": "1.4.0",
-      "size_bytes": 28210,
-      "url": "https://github.com/burt-chen/table-lookup/releases/download/v1.4.0/table-lookup-v1.4.0.zip",
-      "sha256": "f9a9e77122e30d318bcd31ef2a2574fa3b8af9e3cf861d5a6bc49d1a024bbd4a",
+      "version": "1.5.0",
+      "size_bytes": 27432,
+      "url": "https://github.com/burt-chen/table-lookup/releases/download/v1.5.0/table-lookup-v1.5.0.zip",
+      "sha256": "a2151c5f1206bbc7e13125bbb9ded9985b293a03ab0ebfd667731da31dd8d2b9",
       "category": "資料處理",
       "homepage": "https://github.com/burt-chen/table-lookup",
       "versions": [
@@ -73,17 +73,22 @@
           "version": "1.4.0",
           "url": "https://github.com/burt-chen/table-lookup/releases/download/v1.4.0/table-lookup-v1.4.0.zip",
           "size_bytes": 28210
+        },
+        {
+          "version": "1.5.0",
+          "url": "https://github.com/burt-chen/table-lookup/releases/download/v1.5.0/table-lookup-v1.5.0.zip",
+          "size_bytes": 27432
         }
       ],
-      "installed_size_bytes": 2875741,
+      "installed_size_bytes": 2874963,
       "manual_video": {
-        "version": "1.4.0",
-        "filename": "table-lookup_manual-v1.4.0.mp4",
-        "url": "https://github.com/burt-chen/table-lookup/releases/download/v1.4.0/table-lookup_manual-v1.4.0.mp4",
+        "version": "1.5.0",
+        "filename": "table-lookup_manual-v1.5.0.mp4",
+        "url": "https://github.com/burt-chen/table-lookup/releases/download/v1.5.0/table-lookup_manual-v1.5.0.mp4",
         "size_bytes": 1908977,
         "sha256": "439ed050427ad73558216cf0ccf653ca85670d27d54f83483c6993c5908ce57f",
         "type": "silent",
-        "updated_at": "2026-08-05",
+        "updated_at": "2026-11-05",
         "duration_seconds": 71
       }
     },
