@@ -1,6 +1,7 @@
 """下載 / 驗 hash / 解壓 zip / 安裝 pip 依賴 / 移除 / 維護 installed.json。"""
 from __future__ import annotations
 
+import csv
 import json
 import hashlib
 import shutil
@@ -87,6 +88,17 @@ def installed_version(tool_id: str) -> str | None:
 
 # ----- 下載 / 安裝 -----
 
+def _dependency_files(directory: Path) -> set[str]:
+    """Identify pip-owned files without excluding user files in the same folders."""
+    paths = set()
+    for record in directory.glob("*.dist-info/RECORD"):
+        with record.open(encoding="utf-8", newline="") as stream:
+            for row in csv.reader(stream):
+                if row:
+                    paths.add(row[0].replace("\\", "/"))
+    return paths
+
+
 def install(
     tool: dict,
     on_progress: ProgressCb | None = None,
@@ -159,14 +171,19 @@ def install(
     finally:
         tmp_zip.unlink(missing_ok=True)
 
+    # Install into a clean staging tree. pip --target skips existing package
+    # directories, even when a previous update left only a few files in them.
+    _pip_install_if_needed(staging)
+
     # 保留使用者資料:舊安裝目錄裡「新版 zip 沒有的檔」(工具自己產生的
     # 設定 / 新增資料)搬進新版,避免更新 / 切換版本 / 降版時被清掉。
     if dest_dir.exists():
+        dependencies = _dependency_files(dest_dir)
         for old in dest_dir.rglob("*"):
             if not old.is_file():
                 continue
             rel = old.relative_to(dest_dir).as_posix()
-            if rel in shipped or rel == "_download.zip":
+            if rel in shipped or rel in dependencies or rel == "_download.zip" or "__pycache__" in old.parts:
                 continue
             target = staging / rel
             if target.exists():
@@ -194,8 +211,6 @@ def install(
             "請完全關閉該工具與 launcher 後手動刪除該目錄,再重新安裝。"
         )
     shutil.move(str(staging), str(dest_dir))
-
-    _pip_install_if_needed(dest_dir)
 
     installed_at = datetime.now().isoformat(timespec="seconds")
     installed = load_installed()
